@@ -22,4 +22,20 @@ class NotificationService
     {
         $user->unreadNotifications->markAsRead();
     }
+
+    public function getUnreadCount(User $user): int
+    {
+        return $user->unreadNotifications()->count();
+    }
+
+    public function delete(User $user, string $notificationId): void
+    {
+        $notification = $user->notifications()->findOrFail($notificationId);
+        $notification->delete();
+    }
+
+    public function deleteAll(User $user): void
+    {
+        $user->notifications()->delete();
+    }
 }
